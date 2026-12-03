@@ -1,6 +1,9 @@
-## Unreleased
+## v1.2.0 (2026-12-02)
 
 ### Fixed
+- `chat_stream` reports an in-band stream error as `isError` (#29).
+- A JSON-RPC message that is null or not an object is answered with `-32600` (#30).
+- The JSON body on DELETE goes through the write escape hatch (#32).
 - Removed the `offset` parameter from `list_history` (#27). The prism host reads only `limit` and
   its SQL has no OFFSET, so every page returned the newest rows again. A client that still sends
   `offset` now has it ignored, same as before. Paging, if needed, comes with a host change.
